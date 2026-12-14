@@ -11,7 +11,7 @@ ARG GIT_SHA=unknown
 RUN GIT_SHA=$GIT_SHA npx quasar build
 
 # Runs as non-root user nginx (uid 101) and listens on 8080
-FROM nginx/nginx-unprivileged:1.30.9-alpine@sha256:46616058d7d2fc49ef4c690a474cff668ad5a97e161e1e76b71d66a764c24330 AS production
+FROM nginx/nginx-unprivileged:1.30.9-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829 AS production
 # html is owned by nginx so the entrypoint script can write config.js at startup
 COPY --from=build --chown=nginx:root /app/dist/spa /usr/share/nginx/html
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
